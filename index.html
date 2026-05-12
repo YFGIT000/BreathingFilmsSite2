@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <title>Breathing Films</title>
+  <meta name="description" content="Breathing Films — a production company with a built-in distribution channel. Stories that breathe, watched by 10,000+ people every 48 hours." />
+
+  <link rel="preload" href="Assets/Showreel/Showreel_Placeholder.mov" as="video" type="video/quicktime" />
+  <link rel="preload" href="Assets/Showreel_Poster/Showreel_Poster.png" as="image" />
+  <link rel="preload" href="Assets/Fonts/MainTitle/CyGrotesk-GrandDark.otf" as="font" type="font/otf" crossorigin />
+  <link rel="preload" href="Assets/Fonts/TitlePoeticOverlay/SpecialElite.ttf" as="font" type="font/ttf" crossorigin />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ========================================================
+       INLINE SVG DEFS — filters reused across the site
+       ======================================================== -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- Soft edge for cutouts (Apple Liquid Glass feel) -->
+      <filter id="soft-cutout" x="-10%" y="-10%" width="120%" height="120%">
+        <feGaussianBlur stdDeviation="0.6" />
+      </filter>
+      <!-- Soft glow for stars and spire — modest blur so star edges stay crisp -->
+      <filter id="soft-glow" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur stdDeviation="1.4" result="blur" />
+        <feMerge>
+          <feMergeNode in="blur" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
+      </filter>
+      <!-- Line glow for problem-section flowing lines — gentle bloom -->
+      <filter id="line-glow" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur stdDeviation="3" />
+      </filter>
+      <!-- Stronger halo for the spire convergence flash -->
+      <filter id="flash-glow" x="-100%" y="-100%" width="300%" height="300%">
+        <feGaussianBlur stdDeviation="6" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- ========================================================
+       FIXED NAV — always visible
+       ======================================================== -->
+  <nav class="nav" aria-label="Primary">
+    <a class="nav__brand" href="#top" aria-label="Breathing Films home">
+      <span class="nav__wordmark">BF</span>
+    </a>
+    <a class="nav__contact" href="#contact">Contact</a>
+  </nav>
+
+  <!-- ========================================================
+       FIXED SHOWREEL STAGE — sits behind hero and statements
+       Plays continuously through sections 1 and 2.
+       Fades out after statement 004.
+       ======================================================== -->
+  <div class="showreel-stage" id="showreel-stage">
+    <div class="showreel-shimmer" id="showreel-shimmer" aria-hidden="true"></div>
+    <video
+      id="showreel"
+      class="showreel"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+      poster="Assets/Showreel_Poster/Showreel_Poster.png"
+    >
+      <source src="Assets/Showreel/Showreel_Placeholder.mov" type="video/quicktime" />
+      <source src="Assets/Showreel/Showreel_Placeholder.mp4" type="video/mp4" />
+    </video>
+    <!-- Black fade overlay used to fade the showreel out after Section 2 -->
+    <div class="showreel-fade" id="showreel-fade" aria-hidden="true"></div>
+  </div>
+
+  <main id="top">
+
+    <!-- ========================================================
+         SECTION 1 — HERO (pinned, scrub-driven exit)
+         Black overlay with cutout BREATHING FILMS + scattered
+         poetic text. Slides up on scroll, soft-faded bottom edge.
+         ======================================================== -->
+    <section class="hero" id="hero" aria-label="Breathing Films">
+      <div class="hero__overlay" id="hero-overlay">
+        <!-- SVG cutout: black rect masked by white shapes (text + paragraph) -->
+        <svg
+          class="hero__svg"
+          viewBox="0 0 1440 900"
+          preserveAspectRatio="xMidYMid slice"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <defs>
+            <mask id="hero-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="900">
+              <!-- White = visible black overlay; black shapes punch through -->
+              <rect width="1440" height="900" fill="white" />
+
+              <!-- Big title cutouts — real CyGrotesk Grand Dark is already heavy, no stroke needed -->
+              <g filter="url(#soft-cutout)" text-anchor="middle" fill="black">
+                <text class="hero__title hero__title--breathing" x="720" y="400">BREATHING</text>
+                <text class="hero__title hero__title--films" x="720" y="615">FILMS</text>
+              </g>
+
+              <!-- Poetic overlay — INTENTIONAL diagonal composition.
+                   Heavy cluster top-LEFT, heavy cluster bottom-RIGHT, sparse accents elsewhere.
+                   Ragged left margins per line for handmade feel. Title stays readable. -->
+              <g class="hero__poetic" fill="black" filter="url(#soft-cutout)">
+
+                <!-- ============ TOP-LEFT CLUSTER (heavy: 9 stanzas) ============ -->
+
+                <!-- 1 — far-top-left, big lens specs -->
+                <g transform="translate(40 175) rotate(-3)" font-size="19">
+                  <text x="0"  y="0">Cooke S7/i — 32mm</text>
+                  <text x="24" y="23">T2.0 — 1/48 shutter</text>
+                  <text x="8"  y="46">ARRI ALEXA Mini LF</text>
+                </g>
+
+                <!-- 2 — sloping technical strip -->
+                <g transform="translate(180 125) rotate(-2)" font-size="15">
+                  <text x="0"  y="0">Kodak Vision3 500T — 7219</text>
+                  <text x="20" y="18">log-c — rec.709 — 5600K</text>
+                  <text x="6"  y="36">ISO 800 native — ProRes 4444 XQ</text>
+                </g>
+
+                <!-- 3 — BIG poetic (Tarkovsky / Bergman) -->
+                <g transform="translate(380 160) rotate(2)" font-size="20">
+                  <text x="0"  y="0">Tarkovsky said</text>
+                  <text x="24" y="24">sculpting in time.</text>
+                  <text x="6"  y="48">Bergman knew silence</text>
+                  <text x="28" y="72">is also dialogue.</text>
+                </g>
+
+                <!-- 4 — Light is memory -->
+                <g transform="translate(170 225) rotate(-2)" font-size="16">
+                  <text x="0"  y="0">Light is memory before</text>
+                  <text x="22" y="20">it becomes language.</text>
+                  <text x="8"  y="40">A camera does not</text>
+                  <text x="30" y="60">record reality.</text>
+                </g>
+
+                <!-- 5 — Cinema taught loneliness -->
+                <g transform="translate(120 270) rotate(-3)" font-size="14">
+                  <text x="0"  y="0">Cinema taught people</text>
+                  <text x="22" y="17">how loneliness looks.</text>
+                  <text x="6"  y="34">People remember emotion</text>
+                  <text x="28" y="51">contaminating the image.</text>
+                </g>
+
+                <!-- 6 — Shadow is where meaning hides -->
+                <g transform="translate(220 295) rotate(1)" font-size="13">
+                  <text x="0"  y="0">Shadow is where</text>
+                  <text x="22" y="16">meaning hides.</text>
+                  <text x="6"  y="32">A frame is a small</text>
+                  <text x="28" y="48">confession.</text>
+                </g>
+
+                <!-- 7 — You are not photographing -->
+                <g transform="translate(140 320) rotate(-1)" font-size="15">
+                  <text x="0"  y="0">You are not photographing</text>
+                  <text x="22" y="19">objects. You are</text>
+                  <text x="6"  y="38">photographing distance.</text>
+                </g>
+
+                <!-- 8 — Rain only looks cinematic -->
+                <g transform="translate(180 380) rotate(-2)" font-size="15">
+                  <text x="0"  y="0">Rain only looks cinematic</text>
+                  <text x="18" y="19">because light finally has</text>
+                  <text x="6"  y="38">something to collide with.</text>
+                </g>
+
+                <!-- 9 — The lens rewards patience -->
+                <g transform="translate(170 420) rotate(-1)" font-size="14">
+                  <text x="0"  y="0">The lens rewards patience.</text>
+                  <text x="16" y="17">Stillness is harder</text>
+                  <text x="4"  y="34">than spectacle.</text>
+                </g>
+
+                <!-- ============ TOP-RIGHT (sparse: 2 stanzas) ============ -->
+
+                <!-- 10 — Anamorphic / big bold -->
+                <g transform="translate(1080 180) rotate(2)" font-size="21">
+                  <text x="0"  y="0">Anamorphic.</text>
+                  <text x="26" y="25">Lens flare.</text>
+                  <text x="10" y="50">T-stop 2.0</text>
+                </g>
+
+                <!-- 11 — Cinema is painting -->
+                <g transform="translate(990 280) rotate(-1)" font-size="14">
+                  <text x="0"  y="0">Cinema is painting</text>
+                  <text x="16" y="17">with time instead of paint.</text>
+                  <text x="4"  y="34">A great shot feels inevitable</text>
+                  <text x="28" y="51">afterwards.</text>
+                </g>
+
+                <!-- ============ BRIDGE / MIDDLE (light: 2 stanzas) ============ -->
+
+                <!-- 12 — The frame is an act -->
+                <g transform="translate(560 220) rotate(1.5)" font-size="16">
+                  <text x="0"  y="0">The frame is an act</text>
+                  <text x="18" y="20">of exclusion.</text>
+                  <text x="6"  y="40">Every shot is a decision</text>
+                  <text x="26" y="60">about what deserves to exist.</text>
+                </g>
+
+                <!-- 13 — Film grain looks alive (bridge to bottom-right) -->
+                <g transform="translate(400 470) rotate(-2)" font-size="16">
+                  <text x="0"  y="0">Film grain looks alive</text>
+                  <text x="22" y="20">because it is movement</text>
+                  <text x="8"  y="40">inside stillness.</text>
+                </g>
+
+                <!-- ============ BOTTOM-RIGHT CLUSTER (heavy: 10 stanzas) ============ -->
+
+                <!-- 14 — A great image tells you -->
+                <g transform="translate(870 385) rotate(1)" font-size="16">
+                  <text x="0"  y="0">A great image tells you</text>
+                  <text x="22" y="20">what can never</text>
+                  <text x="6"  y="40">happen again.</text>
+                </g>
+
+                <!-- 15 — Focus pull / dolly / tracking -->
+                <g transform="translate(1150 415) rotate(2)" font-size="14">
+                  <text x="0"  y="0">Focus pull T1.4 → T2.8</text>
+                  <text x="22" y="17">Dolly in. Dolly out.</text>
+                  <text x="6"  y="34">Tracking shot. Crash zoom.</text>
+                </g>
+
+                <!-- 16 — What you don't shoot -->
+                <g transform="translate(1190 480) rotate(2)" font-size="15">
+                  <text x="0"  y="0">What you don't shoot</text>
+                  <text x="22" y="19">defines what you do.</text>
+                </g>
+
+                <!-- 17 — Subtext is where real life lives -->
+                <g transform="translate(800 490) rotate(1.5)" font-size="14">
+                  <text x="0"  y="0">Subtext is where real life lives.</text>
+                  <text x="20" y="17">The best dialogue</text>
+                  <text x="6"  y="34">sounds overheard.</text>
+                  <text x="28" y="51">The best shots feel</text>
+                  <text x="10" y="68">discovered, not designed.</text>
+                </g>
+
+                <!-- 18 — Audience remembers / restraint -->
+                <g transform="translate(1090 545) rotate(-2)" font-size="13">
+                  <text x="0"  y="0">The audience remembers</text>
+                  <text x="22" y="16">how something felt.</text>
+                  <text x="6"  y="32">Every great frame</text>
+                  <text x="28" y="48">contains restraint.</text>
+                </g>
+
+                <!-- 19 — Light hunting / emotional architecture -->
+                <g transform="translate(800 565) rotate(2)" font-size="14">
+                  <text x="0"  y="0">Light hunting is recognising</text>
+                  <text x="20" y="17">emotion before it disappears.</text>
+                  <text x="6"  y="34">Cinema is emotional architecture.</text>
+                </g>
+
+                <!-- 20 — A lens is a machine / sign-off -->
+                <g transform="translate(870 620) rotate(1)" font-size="14">
+                  <text x="0"  y="0">A lens is a machine</text>
+                  <text x="20" y="17">built to observe longing.</text>
+                  <text x="6"  y="34">Light reveals things.</text>
+                  <text x="26" y="51">Shadow suggests them.</text>
+                  <text x="60" y="72" font-size="12">— breathing films</text>
+                </g>
+
+                <!-- 21 — The best films do not -->
+                <g transform="translate(620 660) rotate(2)" font-size="14">
+                  <text x="0"  y="0">The best films do not</text>
+                  <text x="22" y="17">explain themselves.</text>
+                  <text x="6"  y="34">A great shot feels</text>
+                  <text x="28" y="51">inevitable afterwards.</text>
+                </g>
+
+                <!-- 22 — The lens does not lie -->
+                <g transform="translate(940 715) rotate(1.5)" font-size="15">
+                  <text x="0"  y="0">The lens does not lie.</text>
+                  <text x="22" y="18">It chooses.</text>
+                  <text x="6"  y="36">Cinema is permanent breath.</text>
+                </g>
+
+                <!-- 23 — Cut to black / Fade -->
+                <g transform="translate(1170 705) rotate(-1)" font-size="17">
+                  <text x="0"  y="0">Cut to black.</text>
+                  <text x="22" y="20">Fade in.</text>
+                  <text x="6"  y="40">Fade out.</text>
+                </g>
+
+                <!-- ============ BOTTOM-LEFT (sparse: 2 stanzas) ============ -->
+
+                <!-- 24 — Watch the light -->
+                <g transform="translate(280 715) rotate(-2)" font-size="16">
+                  <text x="0"  y="0">Watch the light.</text>
+                  <text x="22" y="19">Wait for the light.</text>
+                  <text x="6"  y="38">Then watch it leave.</text>
+                </g>
+
+                <!-- 25 — Nothing becomes cinematic -->
+                <g transform="translate(180 670) rotate(-2)" font-size="13">
+                  <text x="0"  y="0">Nothing becomes cinematic</text>
+                  <text x="22" y="16">until somebody</text>
+                  <text x="6"  y="32">notices it properly.</text>
+                </g>
+            </mask>
+          </defs>
+
+          <!-- Solid black overlay, masked by the cutouts -->
+          <rect width="1440" height="900" fill="black" mask="url(#hero-mask)" />
+        </svg>
+
+        <!-- Accessible heading for screen readers / SEO -->
+        <h1 class="visually-hidden">Breathing Films</h1>
+      </div>
+
+      <!-- Pin spacer — gives the hero scroll-distance so its exit can be scrubbed -->
+      <div class="hero__pinSpacer" aria-hidden="true"></div>
+    </section>
+
+    <!-- ========================================================
+         SECTION 2 — FULLSCREEN SHOWREEL + 4 STATEMENTS (001-004)
+         Showreel blurs ONCE when 001 enters, stays blurred.
+         Each statement fades fully out before next fades in.
+         Hard cutoff after 004.
+         ======================================================== -->
+    <section class="statements" id="statements" aria-label="What we do">
+      <div class="statements__pin">
+        <div class="statement" data-id="001">
+          <span class="statement__index">001</span>
+          <p class="statement__body">
+            We make cinematic short films that feature your&nbsp;product,<br>
+            and release them to an audience that watches by&nbsp;choice.
+          </p>
+        </div>
+        <div class="statement" data-id="002">
+          <span class="statement__index">002</span>
+          <p class="statement__body">In 2023, we founded a YouTube channel where we release narrative short&nbsp;films.</p>
+        </div>
+        <div class="statement statement--big-numbers" data-id="003">
+          <span class="statement__index">003</span>
+          <p class="statement__lead">Since then, we've organically reached</p>
+          <div class="statement__numbers">
+            <div class="statement__num">
+              <span class="num">2.7M</span>
+              <span class="label">views</span>
+            </div>
+            <div class="statement__divider" aria-hidden="true"></div>
+            <div class="statement__num">
+              <span class="num">20K</span>
+              <span class="label">subscribers</span>
+            </div>
+          </div>
+        </div>
+        <div class="statement" data-id="004">
+          <span class="statement__index">004</span>
+          <p class="statement__body">With 10,000 people watching our films every 48&nbsp;hours.</p>
+        </div>
+        <div class="statement" data-id="005">
+          <span class="statement__index">005</span>
+          <p class="statement__body statement__body--small">
+            <a class="statement__link" href="https://www.youtube.com/@BreathingFilms" target="_blank" rel="noopener noreferrer">
+              View our films here&nbsp;<span aria-hidden="true">→</span>
+            </a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         SECTION 3 — THE PROBLEM
+         4 organic flowing lines (red → blue/silver journey)
+         Plain white expressive typography
+         ======================================================== -->
+    <section class="problem" id="problem" aria-label="The problem">
+      <svg
+        class="problem__lines"
+        viewBox="0 0 1440 2400"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <defs>
+          <!-- Gradient: ominous red → muted mauve → silver → soft Apple-glass blue.
+               More stops for a smoother, less abrupt journey. -->
+          <linearGradient id="line-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%"   stop-color="#d63a3a" />
+            <stop offset="18%"  stop-color="#c84048" />
+            <stop offset="38%"  stop-color="#8d5a78" />
+            <stop offset="55%"  stop-color="#5e7290" />
+            <stop offset="72%"  stop-color="#7c9bbe" />
+            <stop offset="100%" stop-color="#a8c8e8" />
+          </linearGradient>
+          <linearGradient id="line-grad-glow" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%"   stop-color="#d63a3a" stop-opacity="0.35" />
+            <stop offset="38%"  stop-color="#8d5a78" stop-opacity="0.30" />
+            <stop offset="55%"  stop-color="#5e7290" stop-opacity="0.35" />
+            <stop offset="100%" stop-color="#a8c8e8" stop-opacity="0.45" />
+          </linearGradient>
+        </defs>
+
+        <!-- Soft glow layer (blurred) — toned down -->
+        <g filter="url(#line-glow)" stroke="url(#line-grad-glow)" stroke-width="3.5" fill="none" stroke-linecap="round">
+          <path d="M 220 0 C 380 260, 120 520, 340 820 S 820 1110, 540 1410 S 180 1820, 720 2400" />
+          <path d="M 720 0 C 880 290, 620 600, 840 910 S 420 1220, 700 1510 S 1100 1910, 720 2400" />
+          <path d="M 1100 0 C 1280 280, 940 560, 1140 860 S 690 1160, 1060 1460 S 1300 1860, 720 2400" />
+          <path d="M 460 0 C 220 360, 690 660, 480 960 S 1000 1260, 620 1560 S 350 1960, 720 2400" />
+        </g>
+
+        <!-- Crisp lines on top -->
+        <g stroke="url(#line-grad)" stroke-width="1.4" fill="none" stroke-linecap="round" opacity="0.85">
+          <path d="M 220 0 C 380 260, 120 520, 340 820 S 820 1110, 540 1410 S 180 1820, 720 2400" />
+          <path d="M 720 0 C 880 290, 620 600, 840 910 S 420 1220, 700 1510 S 1100 1910, 720 2400" />
+          <path d="M 1100 0 C 1280 280, 940 560, 1140 860 S 690 1160, 1060 1460 S 1300 1860, 720 2400" />
+          <path d="M 460 0 C 220 360, 690 660, 480 960 S 1000 1260, 620 1560 S 350 1960, 720 2400" />
+        </g>
+      </svg>
+
+      <div class="problem__content">
+        <div class="problem__block problem__block--1">
+          <p class="t-line">Most brands <span class="t-huge">SPEND</span></p>
+          <p class="t-line">their budget on a&nbsp;commercial</p>
+          <p class="t-line">that gets seen by</p>
+          <p class="t-line"><span class="t-mega">NOBODY</span></p>
+          <p class="t-line">unless they spend</p>
+          <p class="t-line"><span class="t-huge">EVEN MORE</span> pushing it.</p>
+        </div>
+
+        <div class="problem__block problem__block--2">
+          <p class="t-question">When was the last time you chose to watch a&nbsp;full ad?</p>
+        </div>
+
+        <div class="problem__block problem__block--3">
+          <p class="t-answer">Your customers haven't either.</p>
+        </div>
+
+        <div class="problem__block problem__block--4">
+          <p class="t-line">We want to do things</p>
+          <p class="t-line"><span class="t-huge">differently.</span></p>
+          <p class="t-line">We craft a</p>
+          <p class="t-line"><span class="t-huge">Short Film</span></p>
+          <p class="t-line">around your product</p>
+          <p class="t-line">that people actually want</p>
+          <p class="t-line">to <span class="t-mega">WATCH</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         SECTION 4 — TRANSITION
+         Lines converge into a single straight glowing white vertical line.
+         ======================================================== -->
+    <section class="transition" id="transition" aria-hidden="true">
+      <svg class="transition__svg" viewBox="0 0 1440 400" preserveAspectRatio="none" focusable="false">
+        <defs>
+          <linearGradient id="transition-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%"  stop-color="#6db4ff" stop-opacity="0.9" />
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0.85" />
+          </linearGradient>
+        </defs>
+        <g stroke="url(#transition-grad)" stroke-width="1.4" fill="none" stroke-linecap="round" filter="url(#line-glow)">
+          <path d="M 200 0 C 400 100, 720 200, 720 400" opacity="0.5" />
+          <path d="M 720 0 C 720 100, 720 200, 720 400" />
+          <path d="M 1100 0 C 950 100, 720 200, 720 400" opacity="0.5" />
+          <path d="M 460 0 C 580 100, 720 200, 720 400" opacity="0.5" />
+        </g>
+      </svg>
+    </section>
+
+    <!-- ========================================================
+         SECTION 5 — OUR PROCESS
+         Central glowing white line + asterisk/starburst cutouts.
+         Star density increases as you scroll down.
+         ======================================================== -->
+    <section class="process" id="process" aria-label="Our process">
+      <!-- Central glowing white vertical line + stars layer -->
+      <svg class="process__bg" viewBox="0 0 1440 2400" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <g stroke="white" stroke-width="1.3" stroke-linecap="round" filter="url(#line-glow)" opacity="0.85">
+          <line x1="720" y1="0" x2="720" y2="2400" />
+        </g>
+        <g stroke="white" stroke-width="1" stroke-linecap="round" opacity="0.95">
+          <line x1="720" y1="0" x2="720" y2="2400" />
+        </g>
+
+        <!-- Stars — generated. Density increases down the page. -->
+        <g class="stars" filter="url(#soft-glow)" fill="white"></g>
+      </svg>
+
+      <div class="process__content">
+        <h2 class="process__heading">Our Process</h2>
+
+        <ol class="process__steps">
+          <li class="process__step">
+            <span class="process__num">1</span>
+            <p class="process__copy"><strong>Find the story.</strong> We work with you to understand the product and find the best way to highlight it within a&nbsp;story.</p>
+          </li>
+          <li class="process__step">
+            <span class="process__num">2</span>
+            <p class="process__copy"><strong>We make the film.</strong> Our team writes, shoots and edits a short film with your product featured inside&nbsp;it.</p>
+          </li>
+          <li class="process__step">
+            <span class="process__num">3</span>
+            <p class="process__copy"><strong>Release it.</strong> We release the film on our YouTube channel to an audience of potential customers, with the chance of it being seen by millions. You get the film itself — yours to use however, wherever, for as long as you&nbsp;want.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         SECTION 6 — CONVERGENCE SPIRE → OUR OFFER
+         Lines converge to a point, flash, splay outward like roots.
+         ======================================================== -->
+    <section class="offer" id="offer" aria-label="Our offer">
+      <svg class="offer__spire" viewBox="0 0 1440 600" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <defs>
+          <radialGradient id="spire-glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%"  stop-color="#ffffff" stop-opacity="1" />
+            <stop offset="35%" stop-color="#ffffff" stop-opacity="0.35" />
+            <stop offset="70%" stop-color="#ffffff" stop-opacity="0.05" />
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+
+        <!-- Converging strands — 7 lines from spread at top to a single point at y=230 -->
+        <g class="spire-converge" stroke="white" stroke-width="1.2" fill="none" stroke-linecap="round" filter="url(#line-glow)" opacity="0.9">
+          <path d="M 720 0 L 720 230" />
+          <path d="M 670 0 L 720 230" opacity="0.75" />
+          <path d="M 770 0 L 720 230" opacity="0.75" />
+          <path d="M 620 0 L 720 230" opacity="0.55" />
+          <path d="M 820 0 L 720 230" opacity="0.55" />
+          <path d="M 560 0 L 720 230" opacity="0.35" />
+          <path d="M 880 0 L 720 230" opacity="0.35" />
+        </g>
+
+        <!-- Convergence flash — large diffuse halo + small bright core -->
+        <circle class="spire-flash" cx="720" cy="230" r="120" fill="url(#spire-glow)" filter="url(#flash-glow)" />
+        <circle class="spire-flash-core" cx="720" cy="230" r="6" fill="#ffffff" filter="url(#soft-glow)" />
+
+        <!-- Splay outward like roots — more strands, deeper falloff -->
+        <g class="spire-splay" stroke="white" stroke-width="1.2" fill="none" stroke-linecap="round" filter="url(#line-glow)" opacity="0.75">
+          <path d="M 720 230 C 720 320, 480 420, 240 600" opacity="0.55" />
+          <path d="M 720 230 C 720 320, 560 420, 400 600" opacity="0.7" />
+          <path d="M 720 230 C 720 320, 640 420, 560 600" opacity="0.85" />
+          <path d="M 720 230 C 720 320, 720 460, 720 600" />
+          <path d="M 720 230 C 720 320, 800 420, 880 600" opacity="0.85" />
+          <path d="M 720 230 C 720 320, 880 420, 1040 600" opacity="0.7" />
+          <path d="M 720 230 C 720 320, 960 420, 1200 600" opacity="0.55" />
+        </g>
+      </svg>
+
+      <div class="offer__content">
+        <h2 class="offer__title">THE OFFER</h2>
+        <p class="offer__sub">You pay once.</p>
+        <p class="offer__subtle">You walk away with:</p>
+
+        <div class="offer__columns">
+          <div class="offer__col">
+            <h3 class="offer__colTitle">THE FILM</h3>
+            <p class="offer__colSub">A beautifully shot, high quality short film telling a story designed to highlight your product.</p>
+            <p class="offer__colItalic">Something that evokes emotion, and people choose to watch.</p>
+          </div>
+          <div class="offer__divider" aria-hidden="true"></div>
+          <div class="offer__col">
+            <h3 class="offer__colTitle">EXPOSURE</h3>
+            <p class="offer__colSub">On release to the BreathingFilms channel, your film gets seen by a large audience of potential customers.</p>
+            <p class="offer__colItalic">Powerful organic exposure, worth thousands in paid promotion.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         SECTION 7 — BIO
+         Single panoramic image of Noah + Yuli.
+         Bio paragraph closed by inline rotating orb.
+         ======================================================== -->
+    <section class="bio" id="bio" aria-label="About Breathing Films">
+      <figure class="bio__figure">
+        <img class="bio__image" src="Assets/BioImage/BioImage.png" alt="Noah Berridge and Yuli Freed of Breathing Films, on a coastal location." />
+      </figure>
+
+      <p class="bio__body">
+        We're filmmakers first. Having spent years making films that have gone on to win international awards and connected with millions online, we realised we could bring a unique approach to helping brands stand out in a competitive digital world.
+        <!--
+        =================================
+        ORB — easily swap this SVG with custom artwork later
+        =================================
+        Keep the .bio__orb wrapper for sizing / rotation.
+        Replace the contents of the <svg> with your final artwork.
+        -->
+        <span class="bio__orb" aria-hidden="true">
+          <svg viewBox="0 0 64 64" focusable="false">
+            <defs>
+              <radialGradient id="orb-grad" cx="35%" cy="35%" r="65%">
+                <stop offset="0%"  stop-color="#7af0c8" />
+                <stop offset="40%" stop-color="#4ec9b0" />
+                <stop offset="75%" stop-color="#2a6dd6" />
+                <stop offset="100%" stop-color="#0a1a3a" />
+              </radialGradient>
+              <radialGradient id="orb-highlight" cx="35%" cy="30%" r="22%">
+                <stop offset="0%"  stop-color="#ffffff" stop-opacity="0.7" />
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <circle cx="32" cy="32" r="28" fill="url(#orb-grad)" filter="url(#soft-glow)" />
+            <circle cx="32" cy="32" r="28" fill="url(#orb-highlight)" />
+          </svg>
+        </span>
+      </p>
+    </section>
+
+    <!-- ========================================================
+         SECTION 8 — CONTACT + TRACK SLIDER
+         Vertical parallax rails behind. CTA + form on top.
+         ======================================================== -->
+    <section class="contact" id="contact" aria-label="Contact Breathing Films">
+      <!-- Track slider rails (background) -->
+      <div class="rails" aria-hidden="true">
+        <div class="rails__rail" data-speed="0.6">
+          <div class="rails__guideline"></div>
+          <div class="rails__strip">
+            <figure class="thumb"><img loading="lazy" src="Assets/FilmThumbnails/timepiece-thumb.png" alt="" /></figure>
+            <figure class="thumb"><img loading="lazy" src="Assets/FilmThumbnails/mordros-thumb.jpg" alt="" /></figure>
+            <figure class="thumb"><img loading="lazy" src="Assets/FilmThumbnails/wild-heads-thumb.png" alt="" /></figure>
+            <figure class="thumb"><img loading="lazy" src="Assets/FilmThumbnails/love-you-more-thumb.jpg" alt="" /></figure>
+          </div>
+        </div>
+
+        <div class="rails__rail" data-speed="1.0">
+          <div class="rails__guideline"></div>
+          <div class="rails__strip">
+            <figure class="thumb"><img loading="lazy" src="Assets/FilmThumbnails/otta-thumb.jpg" alt="" /></figure>
+            <figure class="thumb"><img loading="lazy" src="Assets/FilmThumbnails/ishmael-1-thumb.png" alt="" /></figure>
+            <figure class="thumb"><img loading="lazy" src="Assets/FilmThumbnails/week-one-thumb.png" alt="" /></figure>
+            <figure class="thumb"><img loading="lazy" src="Assets/FilmThumbnails/mr-x-thumb.jpg" alt="" /></figure>
+          </div>
+        </div>
+
+        <div class="rails__rail" data-speed="0.45">
+          <div class="rails__guideline"></div>
+          <div class="rails__strip">
+            <figure class="thumb"><img loading="lazy" src="Assets/FilmThumbnails/pedal-progression-thumb.jpg" alt="" /></figure>
+            <figure class="thumb"><img loading="lazy" src="Assets/FilmThumbnails/flips-eden-thumb.png" alt="" /></figure>
+            <figure class="thumb"><img loading="lazy" src="Assets/FilmThumbnails/ishmael-2-thumb.jpg" alt="" /></figure>
+            <figure class="thumb"><img loading="lazy" src="Assets/FilmThumbnails/Thumbnail03.jpg" alt="" /></figure>
+          </div>
+        </div>
+
+        <div class="rails__rail" data-speed="1.4">
+          <div class="rails__guideline"></div>
+          <div class="rails__strip">
+            <figure class="thumb"><img loading="lazy" src="Assets/FilmThumbnails/waitin-thumb.png" alt="" /></figure>
+            <figure class="thumb"><img loading="lazy" src="Assets/FilmThumbnails/ishmael-documentry.png" alt="" /></figure>
+            <figure class="thumb"><img loading="lazy" src="Assets/FilmThumbnails/timepiece-thumb.png" alt="" /></figure>
+            <figure class="thumb"><img loading="lazy" src="Assets/FilmThumbnails/mordros-thumb.jpg" alt="" /></figure>
+          </div>
+        </div>
+
+        <div class="rails__rail rails__rail--hide-mobile" data-speed="0.8">
+          <div class="rails__guideline"></div>
+          <div class="rails__strip">
+            <figure class="thumb"><img loading="lazy" src="Assets/FilmThumbnails/wild-heads-thumb.png" alt="" /></figure>
+            <figure class="thumb"><img loading="lazy" src="Assets/FilmThumbnails/love-you-more-thumb.jpg" alt="" /></figure>
+            <figure class="thumb"><img loading="lazy" src="Assets/FilmThumbnails/otta-thumb.jpg" alt="" /></figure>
+            <figure class="thumb"><img loading="lazy" src="Assets/FilmThumbnails/flips-eden-thumb.png" alt="" /></figure>
+          </div>
+        </div>
+      </div>
+
+      <!-- Foreground: CTA + form -->
+      <div class="contact__content">
+        <h2 class="contact__cta">
+          <span class="contact__ctaTop">Let's Make Things</span>
+          <span class="contact__ctaBig">HAPPEN</span>
+        </h2>
+
+        <!-- NOTE: Replace action="" with a real endpoint (Formspree, Resend, Web3Forms, etc.) -->
+        <form class="contact__form" action="" method="POST" novalidate>
+          <label class="visually-hidden" for="f-name">Name</label>
+          <input class="contact__input" id="f-name" type="text" name="name" placeholder="Name" required />
+
+          <label class="visually-hidden" for="f-email">Email</label>
+          <input class="contact__input" id="f-email" type="email" name="email" placeholder="Email" required />
+
+          <label class="visually-hidden" for="f-msg">Message</label>
+          <textarea class="contact__input contact__input--area" id="f-msg" name="message" placeholder="Message" rows="5" required></textarea>
+
+          <button class="contact__send" type="submit">Send <span aria-hidden="true">→</span></button>
+        </form>
+
+        <p class="contact__fallback">
+          Or email us directly at <a href="mailto:Breathingfilms.yn@gmail.com">Breathingfilms.yn@gmail.com</a>
+        </p>
+
+        <p class="contact__thanks"><em>Thank You.</em></p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================
+       SCRIPTS — GSAP, ScrollTrigger, Lenis, then main.js
+       ======================================================== -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="main.js" defer></script>
+</body>
+</html>

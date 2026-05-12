@@ -1,0 +1,19 @@
+/* fonts-inline.css — fonts embedded as base64 data URIs
+   so the browser loads them whether the site is opened via file:// or http://.
+   Generated automatically — do not hand-edit. */
+
+@font-face {
+  font-family: "CyGrotesk";
+  src: url("data:font/woff2;base64,/*CY_BLOB*/") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Special Elite";
+  src: url("data:font/woff2;base64,/*SE_BLOB*/") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
